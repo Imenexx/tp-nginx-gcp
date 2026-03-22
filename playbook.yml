@@ -1,0 +1,19 @@
+- name: Installer et démarrer NGINX
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Mettre à jour le cache APT
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Installer nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Démarrer et activer nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
